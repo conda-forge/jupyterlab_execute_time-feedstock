@@ -1,40 +1,41 @@
 {% set name = "jupyterlab_execute_time" %}
-{% set version = "3.2.0" %}
+{% set version = "3.4.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 9b13b65c2c139bfabb3f6ff1706c4d33ed5a56203a89d0297608334e15bc9c0b
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 371ba38490d28d8a39cda1c6a47aee323282ef3b9d3f25dddf96b6ef84cb8fc7
 
 build:
   noarch: python
-  number: 1
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - python {{ python_min }}
     - pip
-    - jupyter-packaging
+    - hatchling >=1.5.0
+    - hatch-jupyter-builder >=0.9.1
+    - hatch-nodejs-version >=0.3.2
+    - jupyter-builder >=1.2.0,<2
+    - nodejs 24.*
   run:
     - python >={{ python_min }}
     - jupyterlab >=4,<5
 
 test:
   requires:
-    - nodejs >=12
     - pip
-    - jupyter-packaging
     - python {{ python_min }}
   imports:
     - jupyterlab
   commands:
     - pip check
     - jupyter lab --version
-    - jlpm --version
     - jupyter labextension list
     - jupyter labextension list 2>&1 | grep -ie "jupyterlab-execute-time.*OK"
 
