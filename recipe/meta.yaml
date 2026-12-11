@@ -18,23 +18,24 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - jupyter-packaging
+    - hatchling >=1.5.0
+    - hatch-jupyter-builder >=0.9.1
+    - hatch-nodejs-version >=0.3.2
+    - jupyter-builder >=1.2.0,<2
+    - nodejs 24.*
   run:
     - python >={{ python_min }}
     - jupyterlab >=4,<5
 
 test:
   requires:
-    - nodejs >=12
     - pip
-    - jupyter-packaging
     - python {{ python_min }}
   imports:
     - jupyterlab
   commands:
     - pip check
     - jupyter lab --version
-    - jlpm --version
     - jupyter labextension list
     - jupyter labextension list 2>&1 | grep -ie "jupyterlab-execute-time.*OK"
 
